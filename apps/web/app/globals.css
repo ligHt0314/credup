@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #ffffff;
+  --surface-muted: #f4f7fb;
+  --surface-subtle: #f8fafc;
+  --border: #e2e8f0;
+  --navy: #0c1b30;
+  --teal: #0d9488;
+}
+
+body {
+  background-color: var(--surface-muted);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.05) 0px, transparent 42%),
+    radial-gradient(at 100% 0%, rgba(12, 27, 48, 0.04) 0px, transparent 48%);
+  background-attachment: fixed;
+  color: #0f172a;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .credup-card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-200;
+  }
+
+  .credup-card-interactive {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-200 hover:border-slate-300/90 hover:shadow-card-hover;
+  }
+
+  .credup-input {
+    @apply rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-navy-900 shadow-sm transition-colors placeholder:text-slate-400 hover:border-slate-300 focus:border-tealbrand-600 focus:outline-none focus:ring-2 focus:ring-tealbrand-500/20;
+  }
+
+  .credup-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-tealbrand-600 to-tealbrand-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:from-tealbrand-700 hover:to-tealbrand-800 hover:shadow-glow-teal active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .credup-btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-navy-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .credup-btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-navy-900 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
+/* Visually hidden live region utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible :user-invalid styling */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.field-error-msg {
+  display: none;
+  color: #991b1b;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+input:user-invalid ~ .field-error-msg,
+select:user-invalid ~ .field-error-msg,
+textarea:user-invalid ~ .field-error-msg {
+  display: block;
+}
+
+/* Accessible tablist active underline (not color alone) */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--teal);
+  border-radius: 3px 3px 0 0;
+}
+
+/* Container-query responsive table with sticky headers */
+.credup-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 72vh);
+  container-type: inline-size;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(12, 27, 48, 0.04);
+}
+
+.credup-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.credup-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #f8fafc;
+}
+
+.credup-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  padding: 0.85rem 1rem;
+  border-block-end: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.credup-table tbody tr {
+  transition: background-color 120ms ease;
+}
+
+.credup-table tbody tr:hover td,
+.credup-table tbody tr:hover th {
+  background-color: #f8fafc;
+}
+
+.credup-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: #0c1b30;
+  border-block-end: 1px solid #f1f5f9;
+}
+
+.credup-table td {
+  padding: 0.85rem 1rem;
+  border-block-end: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+@container (width < 640px) {
+  .credup-table,
+  .credup-table thead,
+  .credup-table tbody,
+  .credup-table tr,
+  .credup-table th,
+  .credup-table td {
+    display: block;
+  }
+
+  .credup-table thead {
+    display: none;
+  }
+
+  .credup-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .credup-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    background: #f8fafc;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .credup-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .credup-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #475569;
+  }
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}

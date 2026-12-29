@@ -1,0 +1,310 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SessionMode {
+  DEMO
+  MANUAL
+}
+
+enum ReportSourceType {
+  SYNTHETIC
+  MANUAL
+  AUTHORIZED_IMPORT
+}
+
+enum AccountType {
+  CREDIT_CARD
+  PERSONAL_LOAN
+  HOME_LOAN
+  AUTO_LOAN
+  EDUCATION_LOAN
+  SECURED_CARD
+  BNPL
+  OVERDRAFT
+  OTHER
+}
+
+enum AccountStatus {
+  ACTIVE
+  CLOSED
+  SETTLED
+  WRITTEN_OFF
+  UNKNOWN
+}
+
+enum PaymentStatus {
+  ON_TIME
+  OVERDUE
+  DELINQUENT
+  UNKNOWN
+}
+
+enum FactorType {
+  PAYMENT_HISTORY
+  UTILIZATION
+  CREDIT_AGE
+  ENQUIRIES
+  CREDIT_MIX
+  DATA_QUALITY
+}
+
+enum FindingSeverity {
+  HEALTHY
+  INFO
+  REVIEW
+  NEEDS_ATTENTION
+  CRITICAL
+}
+
+enum ActionPriority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum ActionStatus {
+  RECOMMENDED
+  PLANNED
+  USER_REPORTED_COMPLETED
+  VERIFIED_COMPLETED
+}
+
+enum ActionWindow {
+  FIRST_7_DAYS
+  DAYS_8_30
+  DAYS_31_60
+  DAYS_61_90
+}
+
+enum OptimizerStrategy {
+  WATER_FILLING
+  DEBT_AVALANCHE
+  HYBRID
+}
+
+enum InstitutionType {
+  CI
+  CIC
+  UNKNOWN
+}
+
+enum DisputeStatus {
+  DRAFT
+  SUBMITTED
+  ACKNOWLEDGED
+  IN_REVIEW
+  RESOLVED
+  REJECTED
+}
+
+model DemoSession {
+  id          String         @id @default(cuid())
+  displayName String
+  mode        SessionMode    @default(DEMO)
+  personaId   String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  reports     CreditReport[]
+  simulations Simulation[]
+  plans       PaydownPlan[]
+  actions     RoadmapAction[]
+  reminders   Reminder[]
+  disputes    Dispute[]
+}
+
+model CreditReport {
+  id             String           @id @default(cuid())
+  sessionId      String
+  session        DemoSession      @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sourceType     ReportSourceType
+  personaId      String?
+  isSynthetic    Boolean          @default(true)
+  reportedScore  Int?
+  scoreProvider  String?
+  reportDate     DateTime?
+  importedAt     DateTime         @default(now())
+  rawPayloadHash String?
+  schemaVersion  String           @default("1.0")
+  notes          String?
+
+  accounts       CreditAccount[]
+  enquiries      CreditEnquiry[]
+  findings       CreditFinding[]
+  simulations    Simulation[]
+  plans          PaydownPlan[]
+  disputes       Dispute[]
+
+  @@index([sessionId, importedAt])
+}
+
+model CreditAccount {
+  id                     String        @id @default(cuid())
+  reportId               String
+  report                 CreditReport  @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  accountType            AccountType
+  lenderLabel            String
+  maskedAccountReference String
+  accountStatus          AccountStatus
+  contradictoryStatus    String?
+  openedAt               DateTime?
+  closedAt               DateTime?
+  creditLimitPaise       BigInt?
+  currentBalancePaise    BigInt
+  overdueAmountPaise     BigInt?
+  minimumDuePaise        BigInt?
+  dueDate                DateTime?
+  aprPercent             Decimal?      @db.Decimal(6, 3)
+  paymentStatus          PaymentStatus @default(UNKNOWN)
+  dpdHistoryJson         Json?
+
+  @@index([reportId])
+}
+
+model CreditEnquiry {
+  id           String       @id @default(cuid())
+  reportId     String
+  report       CreditReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  enquiryDate  DateTime
+  enquiryType  String?
+  lenderLabel  String?
+
+  @@index([reportId])
+}
+
+model CreditFinding {
+  id                String          @id @default(cuid())
+  reportId          String
+  report            CreditReport    @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  factor            FactorType
+  severity          FindingSeverity
+  ruleCode          String
+  title             String
+  evidenceReference String
+  explanation       String
+  recommendedAction String
+  horizon           String
+  accountId         String?
+  dismissed         Boolean         @default(false)
+  createdAt         DateTime        @default(now())
+
+  actions           RoadmapAction[]
+  disputes          Dispute[]
+
+  @@index([reportId])
+  @@index([accountId])
+}
+
+model Simulation {
+  id                 String       @id @default(cuid())
+  sessionId          String
+  session            DemoSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  reportId           String
+  report             CreditReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  actionPayload      Json
+  beforeMetrics      Json
+  afterMetrics       Json
+  directionalLabel   String       @default("NO_MATERIAL_OBSERVABLE_CHANGE")
+  summaryExplanation String       @default("")
+  warnings           Json
+  createdAt          DateTime     @default(now())
+
+  @@index([sessionId, createdAt])
+  @@index([reportId])
+}
+
+model PaydownPlan {
+  id                       String            @id @default(cuid())
+  sessionId                String
+  session                  DemoSession       @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  reportId                 String
+  report                   CreditReport      @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  availableBudgetPaise     BigInt
+  protectedReservePaise    BigInt
+  minimumDueReservePaise   BigInt
+  discretionaryBudgetPaise BigInt
+  strategy                 OptimizerStrategy
+  status                   String
+  allocationsJson          Json
+  assumptionsJson          Json
+  createdAt                DateTime          @default(now())
+
+  @@index([sessionId, createdAt])
+  @@index([reportId])
+}
+
+model RoadmapAction {
+  id          String         @id @default(cuid())
+  sessionId   String
+  session     DemoSession    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  findingId   String?
+  finding     CreditFinding? @relation(fields: [findingId], references: [id], onDelete: SetNull)
+  title       String
+  description String
+  priority    ActionPriority
+  window      ActionWindow
+  status      ActionStatus   @default(RECOMMENDED)
+  targetDate  DateTime?
+  completedAt DateTime?
+  verifiedAt  DateTime?
+  createdAt   DateTime       @default(now())
+
+  @@index([sessionId, createdAt])
+  @@index([findingId])
+}
+
+model Reminder {
+  id           String      @id @default(cuid())
+  sessionId    String
+  session      DemoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  label        String
+  reminderDate DateTime
+  accountId    String?
+  note         String?
+  createdAt    DateTime    @default(now())
+
+  @@index([sessionId, reminderDate])
+}
+
+model Dispute {
+  id                       String          @id @default(cuid())
+  sessionId                String
+  session                  DemoSession     @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  reportId                 String
+  report                   CreditReport    @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  findingId                String?
+  finding                  CreditFinding?  @relation(fields: [findingId], references: [id], onDelete: SetNull)
+  issueCategory            String
+  institutionType          InstitutionType @default(UNKNOWN)
+  userExplanation          String
+  draftText                String
+  evidenceChecklistJson    Json
+  submittedAt              DateTime?
+  acknowledgementReference String?
+  status                   DisputeStatus   @default(DRAFT)
+  statusHistoryJson        Json
+  lastUpdatedAt            DateTime        @updatedAt
+  notes                    String?
+  createdAt                DateTime        @default(now())
+
+  @@index([sessionId, createdAt])
+  @@index([reportId])
+  @@index([findingId])
+}
+
+model AnalyticsEvent {
+  id         String   @id @default(cuid())
+  sessionId  String
+  eventName  String
+  properties Json
+  createdAt  DateTime @default(now())
+
+  @@index([sessionId, createdAt])
+  @@index([eventName, createdAt])
+}

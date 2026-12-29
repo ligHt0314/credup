@@ -1,0 +1,28 @@
+{
+  "name": "credup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CredUp — Action-first credit-health improvement platform (V1 prototype)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@credup/shared-types && npm run build --workspace=@credup/api && npm run build --workspace=@credup/web",
+    "dev:api": "npm run dev --workspace=@credup/api",
+    "dev:web": "npm run dev --workspace=@credup/web",
+    "test": "npm run test --workspace=@credup/api",
+    "test:unit": "npm run test:unit --workspace=@credup/api",
+    "typecheck": "npm run typecheck --workspace=@credup/shared-types && npm run typecheck --workspace=@credup/api && npm run typecheck --workspace=@credup/web",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:db:push": "prisma db push"
+  },
+  "devDependencies": {
+    "prisma": "^6.4.1",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

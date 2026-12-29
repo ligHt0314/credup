@@ -1,0 +1,109 @@
+{
+  "id": "REPORT_ERROR",
+  "name": "Ananya (Report Error Case)",
+  "shortLabel": "Report Error",
+  "focusTag": "Dispute review",
+  "summary": "Contains a possible duplicate tradeline, a contradictory closed/active account status, and a revolving card missing its credit limit. Ideal for testing anomaly flags and the Dispute Tracker.",
+  "report": {
+    "schemaVersion": "1.0",
+    "sourceType": "SYNTHETIC",
+    "isSynthetic": true,
+    "reportedScore": 654,
+    "scoreProvider": "Synthetic Bureau Feed (Demo)",
+    "reportDate": null,
+    "notes": "Synthetic demo persona — intentionally includes data inconsistencies for dispute workflow demonstration.",
+    "accounts": [
+      {
+        "id": "err_acc_1",
+        "accountType": "CREDIT_CARD",
+        "lenderLabel": "Malabar Platinum Card (Demo)",
+        "maskedAccountReference": "XXXX-5501",
+        "accountStatus": "ACTIVE",
+        "openedAt": "2021-10-01",
+        "closedAt": null,
+        "creditLimitPaise": 12000000,
+        "currentBalancePaise": 3800000,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 190000,
+        "dueDate": "2027-01-10",
+        "aprPercent": 38.4,
+        "paymentStatus": "ON_TIME",
+        "dpdHistory": [
+          { "period": "2026-10", "daysPastDue": 0 },
+          { "period": "2026-11", "daysPastDue": 0 },
+          { "period": "2026-12", "daysPastDue": 0 }
+        ]
+      },
+      {
+        "id": "err_acc_2",
+        "accountType": "CREDIT_CARD",
+        "lenderLabel": "Malabar Platinum Card (Demo)",
+        "maskedAccountReference": "XXXX-5501",
+        "accountStatus": "ACTIVE",
+        "openedAt": "2021-10-01",
+        "closedAt": null,
+        "creditLimitPaise": 12000000,
+        "currentBalancePaise": 3800000,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 190000,
+        "dueDate": "2027-01-10",
+        "aprPercent": 38.4,
+        "paymentStatus": "ON_TIME",
+        "dpdHistory": [
+          { "period": "2026-10", "daysPastDue": 0 },
+          { "period": "2026-11", "daysPastDue": 0 },
+          { "period": "2026-12", "daysPastDue": 0 }
+        ]
+      },
+      {
+        "id": "err_acc_3",
+        "accountType": "PERSONAL_LOAN",
+        "lenderLabel": "Godavari Personal Loan (Demo)",
+        "maskedAccountReference": "XXXX-7740",
+        "accountStatus": "ACTIVE",
+        "contradictoryStatus": "CLOSED",
+        "openedAt": "2020-03-12",
+        "closedAt": "2024-03-12",
+        "creditLimitPaise": null,
+        "currentBalancePaise": 0,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 0,
+        "dueDate": null,
+        "aprPercent": 13.2,
+        "paymentStatus": "ON_TIME",
+        "dpdHistory": [
+          { "period": "2024-02", "daysPastDue": 0 },
+          { "period": "2024-03", "daysPastDue": 0 }
+        ]
+      },
+      {
+        "id": "err_acc_4",
+        "accountType": "CREDIT_CARD",
+        "lenderLabel": "Nilgiri Travel Card (Demo)",
+        "maskedAccountReference": "XXXX-9018",
+        "accountStatus": "ACTIVE",
+        "openedAt": "2024-06-05",
+        "closedAt": null,
+        "creditLimitPaise": null,
+        "currentBalancePaise": 1650000,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 85000,
+        "dueDate": "2027-01-18",
+        "aprPercent": null,
+        "paymentStatus": "ON_TIME",
+        "dpdHistory": [
+          { "period": "2026-11", "daysPastDue": 0 },
+          { "period": "2026-12", "daysPastDue": 0 }
+        ]
+      }
+    ],
+    "enquiries": [
+      {
+        "id": "err_enq_1",
+        "enquiryDate": "2026-12-01",
+        "enquiryType": "HARD_CREDIT_ENQUIRY",
+        "lenderLabel": "Malabar Bank (Demo)"
+      }
+    ]
+  }
+}

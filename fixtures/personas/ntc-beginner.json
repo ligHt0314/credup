@@ -1,0 +1,47 @@
+{
+  "id": "NTC_BEGINNER",
+  "name": "Aarav (New-to-Credit Beginner)",
+  "shortLabel": "NTC Beginner",
+  "focusTag": "Building history",
+  "summary": "No bureau score yet with a single low-utilization secured credit card started recently. Focuses on establishing reliable habits without unnecessary borrowing.",
+  "report": {
+    "schemaVersion": "1.0",
+    "sourceType": "SYNTHETIC",
+    "isSynthetic": true,
+    "reportedScore": null,
+    "scoreProvider": null,
+    "reportDate": "2026-12-16",
+    "notes": "Synthetic demo persona — no official score available in this report.",
+    "accounts": [
+      {
+        "id": "ntc_acc_1",
+        "accountType": "SECURED_CARD",
+        "lenderLabel": "Sahyadri Bank (Demo)",
+        "maskedAccountReference": "XXXX-1042",
+        "accountStatus": "ACTIVE",
+        "openedAt": "2026-09-10",
+        "closedAt": null,
+        "creditLimitPaise": 2500000,
+        "currentBalancePaise": 280000,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 50000,
+        "dueDate": "2027-01-05",
+        "aprPercent": 36.0,
+        "paymentStatus": "ON_TIME",
+        "dpdHistory": [
+          { "period": "2026-10", "daysPastDue": 0 },
+          { "period": "2026-11", "daysPastDue": 0 },
+          { "period": "2026-12", "daysPastDue": 0 }
+        ]
+      }
+    ],
+    "enquiries": [
+      {
+        "id": "ntc_enq_1",
+        "enquiryDate": "2026-09-05",
+        "enquiryType": "HARD_CREDIT_ENQUIRY",
+        "lenderLabel": "Sahyadri Bank (Demo)"
+      }
+    ]
+  }
+}

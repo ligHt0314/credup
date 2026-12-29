@@ -1,0 +1,123 @@
+{
+  "id": "UTILIZATION_TRAPPED",
+  "name": "Meera (Utilization-Trapped)",
+  "shortLabel": "Utilization-Trapped",
+  "focusTag": "High card utilization",
+  "summary": "On-time payment history across four active accounts, but heavy revolving card balances create high per-card and aggregate utilization. Ideal for testing the What-If Simulator and Paydown Optimizer.",
+  "report": {
+    "schemaVersion": "1.0",
+    "sourceType": "SYNTHETIC",
+    "isSynthetic": true,
+    "reportedScore": 692,
+    "scoreProvider": "Synthetic Bureau Feed (Demo)",
+    "reportDate": "2026-12-23",
+    "notes": "Synthetic demo persona — reported score is illustrative only.",
+    "accounts": [
+      {
+        "id": "util_acc_1",
+        "accountType": "CREDIT_CARD",
+        "lenderLabel": "IndusCrest Rewards Card (Demo)",
+        "maskedAccountReference": "XXXX-4812",
+        "accountStatus": "ACTIVE",
+        "openedAt": "2022-04-15",
+        "closedAt": null,
+        "creditLimitPaise": 10000000,
+        "currentBalancePaise": 8200000,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 410000,
+        "dueDate": "2027-01-08",
+        "aprPercent": 42.0,
+        "paymentStatus": "ON_TIME",
+        "dpdHistory": [
+          { "period": "2026-07", "daysPastDue": 0 },
+          { "period": "2026-08", "daysPastDue": 0 },
+          { "period": "2026-09", "daysPastDue": 0 },
+          { "period": "2026-10", "daysPastDue": 0 },
+          { "period": "2026-11", "daysPastDue": 0 },
+          { "period": "2026-12", "daysPastDue": 0 }
+        ]
+      },
+      {
+        "id": "util_acc_2",
+        "accountType": "CREDIT_CARD",
+        "lenderLabel": "Dakshin Metro Card (Demo)",
+        "maskedAccountReference": "XXXX-7390",
+        "accountStatus": "ACTIVE",
+        "openedAt": "2023-08-20",
+        "closedAt": null,
+        "creditLimitPaise": 6000000,
+        "currentBalancePaise": 4200000,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 210000,
+        "dueDate": "2027-01-12",
+        "aprPercent": 39.6,
+        "paymentStatus": "ON_TIME",
+        "dpdHistory": [
+          { "period": "2026-07", "daysPastDue": 0 },
+          { "period": "2026-08", "daysPastDue": 0 },
+          { "period": "2026-09", "daysPastDue": 0 },
+          { "period": "2026-10", "daysPastDue": 0 },
+          { "period": "2026-11", "daysPastDue": 0 },
+          { "period": "2026-12", "daysPastDue": 0 }
+        ]
+      },
+      {
+        "id": "util_acc_3",
+        "accountType": "CREDIT_CARD",
+        "lenderLabel": "Vayu Cashback Card (Demo)",
+        "maskedAccountReference": "XXXX-2204",
+        "accountStatus": "ACTIVE",
+        "openedAt": "2024-02-11",
+        "closedAt": null,
+        "creditLimitPaise": 5000000,
+        "currentBalancePaise": 2900000,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 145000,
+        "dueDate": "2027-01-15",
+        "aprPercent": 45.6,
+        "paymentStatus": "ON_TIME",
+        "dpdHistory": [
+          { "period": "2026-09", "daysPastDue": 0 },
+          { "period": "2026-10", "daysPastDue": 0 },
+          { "period": "2026-11", "daysPastDue": 0 },
+          { "period": "2026-12", "daysPastDue": 0 }
+        ]
+      },
+      {
+        "id": "util_acc_4",
+        "accountType": "AUTO_LOAN",
+        "lenderLabel": "Narmada Auto Finance (Demo)",
+        "maskedAccountReference": "XXXX-9915",
+        "accountStatus": "ACTIVE",
+        "openedAt": "2023-01-10",
+        "closedAt": null,
+        "creditLimitPaise": null,
+        "currentBalancePaise": 31000000,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 1150000,
+        "dueDate": "2027-01-05",
+        "aprPercent": 9.5,
+        "paymentStatus": "ON_TIME",
+        "dpdHistory": [
+          { "period": "2026-10", "daysPastDue": 0 },
+          { "period": "2026-11", "daysPastDue": 0 },
+          { "period": "2026-12", "daysPastDue": 0 }
+        ]
+      }
+    ],
+    "enquiries": [
+      {
+        "id": "util_enq_1",
+        "enquiryDate": "2026-11-18",
+        "enquiryType": "HARD_CREDIT_ENQUIRY",
+        "lenderLabel": "Konkan Bank (Demo)"
+      },
+      {
+        "id": "util_enq_2",
+        "enquiryDate": "2026-10-03",
+        "enquiryType": "HARD_CREDIT_ENQUIRY",
+        "lenderLabel": "Vayu Card Issuer (Demo)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "sourceType": "SYNTHETIC",
+  "isSynthetic": true,
+  "reportedScore": 718,
+  "scoreProvider": "Synthetic Sample Report",
+  "reportDate": "2026-12-23",
+  "notes": "Sample normalized JSON import demonstrating a clean two-card synthetic profile.",
+  "accounts": [
+    {
+      "id": "sample_cc_1",
+      "accountType": "CREDIT_CARD",
+      "lenderLabel": "Sample Bank Rewards (Demo)",
+      "maskedAccountReference": "XXXX-1122",
+      "accountStatus": "ACTIVE",
+      "openedAt": "2023-05-01",
+      "closedAt": null,
+      "creditLimitPaise": 10000000,
+      "currentBalancePaise": 6100000,
+      "overdueAmountPaise": 0,
+      "minimumDuePaise": 305000,
+      "dueDate": "2027-01-10",
+      "aprPercent": 40.0,
+      "paymentStatus": "ON_TIME",
+      "dpdHistory": [
+        { "period": "2026-11", "daysPastDue": 0 },
+        { "period": "2026-12", "daysPastDue": 0 }
+      ]
+    },
+    {
+      "id": "sample_cc_2",
+      "accountType": "CREDIT_CARD",
+      "lenderLabel": "Sample Bank Cashback (Demo)",
+      "maskedAccountReference": "XXXX-3344",
+      "accountStatus": "ACTIVE",
+      "openedAt": "2024-09-15",
+      "closedAt": null,
+      "creditLimitPaise": 5000000,
+      "currentBalancePaise": 1800000,
+      "overdueAmountPaise": 0,
+      "minimumDuePaise": 90000,
+      "dueDate": "2027-01-14",
+      "aprPercent": 42.0,
+      "paymentStatus": "ON_TIME",
+      "dpdHistory": [
+        { "period": "2026-11", "daysPastDue": 0 },
+        { "period": "2026-12", "daysPastDue": 0 }
+      ]
+    }
+  ],
+  "enquiries": []
+}

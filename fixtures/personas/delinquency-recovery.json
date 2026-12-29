@@ -1,0 +1,111 @@
+{
+  "id": "DELINQUENCY_RECOVERY",
+  "name": "Rohan (Delinquency Recovery)",
+  "shortLabel": "Delinquency Recovery",
+  "focusTag": "DPD & settled record",
+  "summary": "Carries a reported overdue balance, historical DPD entries, and a previously settled personal loan. Illustrates separating accurate negative records from possible errors and building steady repayment habits.",
+  "report": {
+    "schemaVersion": "1.0",
+    "sourceType": "SYNTHETIC",
+    "isSynthetic": true,
+    "reportedScore": 618,
+    "scoreProvider": "Synthetic Bureau Feed (Demo)",
+    "reportDate": "2026-12-16",
+    "notes": "Synthetic demo persona — settled status is shown for review, not automatically labelled incorrect.",
+    "accounts": [
+      {
+        "id": "del_acc_1",
+        "accountType": "CREDIT_CARD",
+        "lenderLabel": "Deccan Classic Card (Demo)",
+        "maskedAccountReference": "XXXX-6155",
+        "accountStatus": "ACTIVE",
+        "openedAt": "2021-06-01",
+        "closedAt": null,
+        "creditLimitPaise": 8000000,
+        "currentBalancePaise": 5400000,
+        "overdueAmountPaise": 620000,
+        "minimumDuePaise": 620000,
+        "dueDate": "2027-01-03",
+        "aprPercent": 42.0,
+        "paymentStatus": "OVERDUE",
+        "dpdHistory": [
+          { "period": "2026-07", "daysPastDue": 0 },
+          { "period": "2026-08", "daysPastDue": 30 },
+          { "period": "2026-09", "daysPastDue": 60 },
+          { "period": "2026-10", "daysPastDue": 30 },
+          { "period": "2026-11", "daysPastDue": 30 },
+          { "period": "2026-12", "daysPastDue": 30 }
+        ]
+      },
+      {
+        "id": "del_acc_2",
+        "accountType": "PERSONAL_LOAN",
+        "lenderLabel": "Kaveri Finance (Demo)",
+        "maskedAccountReference": "XXXX-3388",
+        "accountStatus": "SETTLED",
+        "openedAt": "2020-02-14",
+        "closedAt": "2025-11-30",
+        "creditLimitPaise": null,
+        "currentBalancePaise": 0,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 0,
+        "dueDate": null,
+        "aprPercent": 15.5,
+        "paymentStatus": "UNKNOWN",
+        "dpdHistory": [
+          { "period": "2025-09", "daysPastDue": 90 },
+          { "period": "2025-10", "daysPastDue": 90 },
+          { "period": "2025-11", "daysPastDue": 0 }
+        ]
+      },
+      {
+        "id": "del_acc_3",
+        "accountType": "CREDIT_CARD",
+        "lenderLabel": "Ganga Everyday Card (Demo)",
+        "maskedAccountReference": "XXXX-8821",
+        "accountStatus": "ACTIVE",
+        "openedAt": "2023-05-19",
+        "closedAt": null,
+        "creditLimitPaise": 4000000,
+        "currentBalancePaise": 0,
+        "overdueAmountPaise": 0,
+        "minimumDuePaise": 0,
+        "dueDate": null,
+        "aprPercent": null,
+        "paymentStatus": "ON_TIME",
+        "dpdHistory": [
+          { "period": "2026-09", "daysPastDue": 0 },
+          { "period": "2026-10", "daysPastDue": 0 },
+          { "period": "2026-11", "daysPastDue": 0 },
+          { "period": "2026-12", "daysPastDue": 0 }
+        ]
+      }
+    ],
+    "enquiries": [
+      {
+        "id": "del_enq_1",
+        "enquiryDate": "2026-10-12",
+        "enquiryType": "HARD_CREDIT_ENQUIRY",
+        "lenderLabel": "Surya Lending (Demo)"
+      },
+      {
+        "id": "del_enq_2",
+        "enquiryDate": "2026-11-02",
+        "enquiryType": "HARD_CREDIT_ENQUIRY",
+        "lenderLabel": "Aravalli Capital (Demo)"
+      },
+      {
+        "id": "del_enq_3",
+        "enquiryDate": "2026-11-28",
+        "enquiryType": "UNKNOWN",
+        "lenderLabel": "Western MicroCredit (Demo)"
+      },
+      {
+        "id": "del_enq_4",
+        "enquiryDate": "2026-12-10",
+        "enquiryType": "HARD_CREDIT_ENQUIRY",
+        "lenderLabel": "Surya Lending (Demo)"
+      }
+    ]
+  }
+}
